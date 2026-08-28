@@ -1,0 +1,28 @@
+html {
+  scroll-behavior: smooth;
+}
+
+#lomba1 {
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+#lomba1:hover {
+    background-color: #ffffff;
+    transform: scale(1.02);
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.btn {
+    background-color: #4CAF50; /* Hijau */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #45a049; /* Hijau lebih gelap */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
