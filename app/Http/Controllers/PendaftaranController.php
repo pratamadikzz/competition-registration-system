@@ -54,9 +54,12 @@ class PendaftaranController extends Controller
             ->first();
 
         if ($pendaftaran) {
-            return view('landing', ['pendaftaran' => $pendaftaran]);
+            return view('landing', [
+                'pendaftaran' => $pendaftaran,
+                'success' => 'Data pendaftaran berhasil ditemukan!'
+                ]);
         } else {
-            return view('landing', ['error' => 'pendaftaran tidak ditemukan']);
+            return view('landing', ['error' => 'Data pendaftaran gagal ditemukan!']);
         }
     }
 

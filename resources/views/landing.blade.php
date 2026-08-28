@@ -165,6 +165,42 @@
         .animate-slide-out {
             animation: slideOut 0.5s ease-in forwards;
         }
+
+        /* =========================
+           Alert Error
+        ========================== */
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+        }
+
+        .animate-slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .animate-slide-out {
+            animation: slideOut 0.5s ease-in forwards;
+        }
     </style>
 
 </head>
@@ -356,6 +392,44 @@
 
             <div class="grid items-center gap-14 lg:grid-cols-2">
 
+                @if (isset($success))
+                    <div id="successAlert"
+                        class="fixed top-6 right-6 z-50 w-[350px] bg-white border border-green-200 rounded-2xl shadow-xl p-4 flex items-start gap-3 animate-slide-in">
+                        {{-- icon --}}
+                        <div
+                            class="flex-shrink-0 w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center">
+                            ✓</div>
+                        {{-- text --}}
+                        <div class="flex-1">
+                            <h class="font-semibold text-gray-900">Berhasil!</h>
+                            <p class="text-sm text-gray-600 mt-1"> {{ $success }}</p>
+                        </div>
+                        {{-- close --}}
+                        <button onclick="closeAlert()" class="text-gray-400 hover:text-gray-700 text-xl">×</button>
+                    </div>
+                @endif
+
+                @if (isset($error))
+                    <div id="errorAlert"
+                        class="fixed top-6 right-6 z-50 w-[350px] bg-white border border-red-200 rounded-2xl shadow-xl p-4 flex items-start gap-3 animate-slide-in">
+                        {{-- icon --}}
+                        <div
+                            class="flex-shrink-0 w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 flex-shrink-0" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+                        </div>
+                        {{-- text --}}
+                        <div class="flex-1">
+                            <h class="font-semibold text-gray-900">Gagal!</h>
+                            <p class="text-sm text-gray-600 mt-1"> {{ $error }}</p>
+                        </div>
+                        {{-- close --}}
+                        <button onclick="closeAlert()" class="text-gray-400 hover:text-gray-700 text-xl">×</button>
+                    </div>
+                @endif
 
                 {{-- LEFT --}}
                 <div>
@@ -1186,12 +1260,19 @@
 
                                     </div>
 
-                                    @if (isset($pendaftaran) && $pendaftaran->pesan_admin)
-                                    <p class="mt-3 text-sm text-gray-500">
-                                        {{ $pendaftaran->pesan_admin ?? 'BELUM ADA PESAN' }}
-                                    </p>
+                                    @if (isset($pendaftaran))
+                                        @if (isset($pendaftaran) && $pendaftaran->pesan_admin)
+                                            <p class="mt-3 text-sm text-gray-500">
+                                                {{ $pendaftaran->pesan_admin ?? 'BELUM ADA PESAN' }}
+                                            </p>
+                                        @endif
+                                        <br>
+                                        <p class="text-sm text-gray-500">
+                                            Diperbarui
+                                            {{ $pendaftaran->updated_at->translatedFormat('d F Y, H:i') }}
+                                        </p>
                                     @else
-                                    <p class="text-red-600">DATA PENDAFTARAN TIDAK ADA</p>
+                                        <p class="text-red-600">DATA PENDAFTARAN TIDAK ADA</p>
                                     @endif
                                 </div>
 
@@ -1981,8 +2062,8 @@
 
     <script>
         /* =========================
-                                               MOBILE MENU
-                                            ========================== */
+                                                                                           MOBILE MENU
+                                                                                        ========================== */
 
         const menuToggle = document.getElementById('menu-toggle');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -2124,7 +2205,27 @@
                     alert.remove();
                 }, 5000);
             }
-        }
+        };
+
+
+        //close Alert Error
+
+        setTimeout(() => {
+            closeAlert();
+        }, 4000);
+
+        function closeAlert() {
+            const alert = document.getElementById('errorAlert');
+
+            if (alert) {
+                alert.classList.remove('animate-slide-in');
+                alert.classList.add('animate-slide-out');
+
+                setTimeout(() => {
+                    alert.remove();
+                }, 5000);
+            }
+        };
     </script>
 
 
